@@ -1,0 +1,7 @@
+﻿# State population, used in localization to divide the displayed GDP contribution.
+# Vanilla state_gdp_per_capita gives the same result once the game is running, but
+# at game start it uses a different GDP value from the one shown in the tooltips.
+sgpc_state_population = {
+	value = state_population
+	min = 1 # Avoid dividing by zero
+}
