@@ -5,3 +5,16 @@ sgpc_state_population = {
 	value = state_population
 	min = 1 # Avoid dividing by zero
 }
+
+# Order of the ledgers, needs scope:sgpc_country from sgpc_update_lists
+sgpc_sort_value = {
+	value = state_gdp_per_capita
+	if = {
+		limit = {
+			scope:sgpc_country = {
+				has_variable = sgpc_poorest_first
+			}
+		}
+		multiply = -1
+	}
+}

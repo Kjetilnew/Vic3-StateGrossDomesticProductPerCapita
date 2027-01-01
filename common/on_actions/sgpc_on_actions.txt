@@ -1,0 +1,34 @@
+﻿# Keeps the ledger lists up to date
+on_game_started_after_lobby = {
+	on_actions = {
+		sgpc_on_game_started
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		sgpc_on_monthly_pulse_country
+	}
+}
+
+sgpc_on_game_started = {
+	effect = {
+		every_country = {
+			limit = {
+				is_player = yes
+			}
+			sgpc_update_lists = yes
+		}
+	}
+}
+
+sgpc_on_monthly_pulse_country = {
+	effect = {
+		if = {
+			limit = {
+				is_player = yes
+			}
+			sgpc_update_lists = yes
+		}
+	}
+}

@@ -1,0 +1,42 @@
+﻿@sgpc_zoom_step_flatmap = 	10
+
+# Copies of the vanilla heatmap settings. gradient_color_mult also tells gfx/FX/coloroverlay.fxh which map
+# mode is active and how strong the colours are: global = 1.2 + scale / 50, national = 1.4 + scale / 50.
+# Higher scale = paler map. Keep edge_color_mult at 0.8 * gradient_color_mult.
+sgpc_heatmap = {
+	gradient_water_borders_zoom = @sgpc_zoom_step_flatmap
+
+	gradient_parameters = {
+		zoom_step = @sgpc_zoom_step_flatmap
+
+		gradient_alpha_inside = 	0.8
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.26
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.008
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}
+
+sgpc_heatmap_national = {
+	gradient_water_borders_zoom = @sgpc_zoom_step_flatmap
+
+	gradient_parameters = {
+		zoom_step = @sgpc_zoom_step_flatmap
+
+		gradient_alpha_inside = 	0.8
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.43
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.144
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}

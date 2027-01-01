@@ -1,0 +1,137 @@
+﻿# Replaces the vanilla default_map_list_panel from map_list_panel.gui. The file name starts with 00_
+# because the game keeps the first definition of a type it loads.
+# Other uses of the default panel look the same as in vanilla.
+types sgpc_map_list_panel_types {
+	type sgpc_state_item = button {
+		datacontext = "[Scope.GetState]"
+		visible = "[State.IsValid]"
+		using = clean_button
+		size = { 540 40 }
+		onclick = "[InformationPanelBar.OpenStatePanel(State.AccessSelf)]"
+		onrightclick = "[RightClickMenuManager.ShowForState(State.AccessSelf)]"
+		onmousehierarchyenter = "[AccessHighlightManager.HighlightState(State.Self)]"
+		onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+		tooltip = "CURRENT_GDP_STATE"
+
+		flowcontainer = {
+			parentanchor = vcenter
+			position = { 5 0 }
+
+			textbox = {
+				margin = { 5 0 }
+				size = { 350 25 }
+				align = nobaseline
+				text = "[State.GetOwner.GetFlagTextIcon]  [State.GetName]"
+				parentanchor = vcenter
+				elide = right
+			}
+
+			textbox = {
+				margin = { 5 0 }
+				size = { 175 25 }
+				align = right|nobaseline
+				raw_text = "@money![Divide_CFixedPoint(State.GetGDPContribution, State.MakeScope.ScriptValue('sgpc_state_population'))|2*v]"
+				parentanchor = vcenter
+				elide = right
+			}
+		}
+	}
+
+	type default_map_list_panel = map_list_panel {
+		name = "default_map_list_panel"
+
+		blockoverride "headers" {
+			flowcontainer = {
+				visible = "[Or(IsMapModeSelected('mm_gdp_per_capita'), IsMapModeSelected('mm_gdp_per_capita_nationally'))]"
+				direction = horizontal
+
+				sort_button = {
+					align = nobaseline
+					text = "STATE"
+					size = { 355 20 }
+				}
+				sort_button = {
+					align = hcenter|nobaseline
+					text = "concept_gdp_per_capita_short"
+					size = { 185 20 }
+					onclick = "[GetScriptedGui('sgpc_flip_order').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[Not(Or(IsMapModeSelected('mm_gdp_per_capita'), IsMapModeSelected('mm_gdp_per_capita_nationally')))]"
+				direction = horizontal
+
+				sort_button = {
+					align = hcenter|nobaseline
+					text = "DEFAULT_MAP_LIST_PANEL_TITLE_HEADER"
+					tooltip = "DEFAULT_MAP_LIST_PANEL_TITLE_HEADER_TOOLTIP"
+					size = { 485 20 }
+					onclick = "[MapListPanel.Sort('title')]"
+				}
+
+				sort_button = {
+					align = hcenter|nobaseline
+					tooltip = "DEFAULT_MAP_LIST_PANEL_STATUS_HEADER_TOOLTIP"
+					size = { 55 20 }
+					onclick = "[MapListPanel.Sort('status')]"
+					icon = {
+						texture = "gfx/interface/buttons/sort_button_icons/sort_icon_status.dds"
+						size = { 25 25 }
+						parentanchor = center
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+
+		blockoverride "item" {
+			item = {
+				map_list_panel_item_interaction = {}
+			}
+		}
+
+		blockoverride "empty_state" {
+			flowcontainer = {
+				visible = "[IsMapModeSelected('mm_gdp_per_capita')]"
+				direction = vertical
+				parentanchor = hcenter
+				state = {
+					name = _show
+					on_start = "[GetScriptedGui('sgpc_refresh_lists').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				datamodel_reuse_widgets = yes
+				datamodel = "[GetPlayer.MakeScope.GetList('sgpc_global_states')]"
+
+				item = {
+					sgpc_state_item = {}
+				}
+			}
+
+			flowcontainer = {
+				visible = "[IsMapModeSelected('mm_gdp_per_capita_nationally')]"
+				direction = vertical
+				parentanchor = hcenter
+				state = {
+					name = _show
+					on_start = "[GetScriptedGui('sgpc_refresh_lists').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				datamodel_reuse_widgets = yes
+				datamodel = "[GetPlayer.MakeScope.GetList('sgpc_national_states')]"
+
+				item = {
+					sgpc_state_item = {}
+				}
+			}
+
+			empty_state = {
+				blockoverride "visible" {
+					visible = "[And(IsDataModelEmpty(MapListPanel.AccessValidOptions), Not(Or(IsMapModeSelected('mm_gdp_per_capita'), IsMapModeSelected('mm_gdp_per_capita_nationally'))))]"
+				}
+				blockoverride "text" {
+					text = "MAP_LIST_NO_AVAILABLE_OPTIONS"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,33 @@
+﻿# GDP is the primary colour and population the secondary, gfx/FX/coloroverlay.fxh divides them
+mm_gdp_per_capita = {
+	map_painting_mode = gdp
+	map_painting_mode_secondary = population
+	map_names = states
+	map_markers = { event_marker }
+	map_mode_lists = { budget buildings }
+	map_tooltip_offset = state
+	is_visible = yes
+
+	gradient_border_settings = sgpc_heatmap
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/global_gdp.dds"
+	soundeffect = "snapshot:/Dynamic/low_pass_world"
+}
+
+mm_gdp_per_capita_nationally = {
+	map_painting_mode = gdp_nationally
+	map_painting_mode_secondary = player_population
+	map_names = states
+	map_markers = { event_marker }
+	map_mode_lists = { budget buildings }
+	map_tooltip_offset = state
+	is_visible = yes
+	is_visible_to_countryless_observer = no
+
+	gradient_border_settings = sgpc_heatmap_national
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/national_gdp.dds"
+	soundeffect = "snapshot:/Dynamic/low_pass_world"
+}

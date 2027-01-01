@@ -1,0 +1,26 @@
+﻿# Run when a GDP per capita ledger is opened, so the order matches the current values
+sgpc_refresh_lists = {
+	scope = country
+
+	effect = {
+		sgpc_update_lists = yes
+	}
+}
+
+# Run when the GDP per Capita header is clicked
+sgpc_flip_order = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = sgpc_poorest_first
+			}
+			remove_variable = sgpc_poorest_first
+		}
+		else = {
+			set_variable = sgpc_poorest_first
+		}
+		sgpc_update_lists = yes
+	}
+}

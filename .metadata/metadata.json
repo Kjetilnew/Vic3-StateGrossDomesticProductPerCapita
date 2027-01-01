@@ -3,7 +3,7 @@
   "id": "",
   "version": "0.1.0",
   "supported_game_version": "1.15.*",
-  "short_description": "Shows GDP per capita in state tooltips.",
+  "short_description": "Adds national and global GDP per capita map modes with ledgers, and shows GDP per capita in state tooltips. The first start with the mod compiles shaders, which can take around 8 minutes and uses about 550 MB of disk space. May conflict with other mods that change gfx/FX/coloroverlay.fxh.",
   "tags": [
     "Utilities"
   ],
