@@ -1,0 +1,37 @@
+﻿# Rebuilds the state lists shown in the ledgers, richest first unless the player has flipped the order
+# Scope = player country
+sgpc_update_lists = {
+	save_temporary_scope_as = sgpc_country
+
+	clear_variable_list = sgpc_global_states
+	ordered_state = {
+		limit = {
+			state_population > 0
+		}
+		order_by = sgpc_sort_value
+		max = 5000
+		check_range_bounds = no
+		scope:sgpc_country = {
+			add_to_variable_list = {
+				name = sgpc_global_states
+				target = prev
+			}
+		}
+	}
+
+	clear_variable_list = sgpc_national_states
+	ordered_scope_state = {
+		limit = {
+			state_population > 0
+		}
+		order_by = sgpc_sort_value
+		max = 5000
+		check_range_bounds = no
+		scope:sgpc_country = {
+			add_to_variable_list = {
+				name = sgpc_national_states
+				target = prev
+			}
+		}
+	}
+}
