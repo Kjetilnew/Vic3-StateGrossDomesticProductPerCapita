@@ -1,0 +1,78 @@
+﻿# TEST ONLY
+@sgpc_test_zoom = 	10
+
+sgpc_test_population = {
+	gradient_water_borders_zoom = @sgpc_test_zoom
+
+	gradient_parameters = {
+		zoom_step = @sgpc_test_zoom
+
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.65
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.32
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}
+
+sgpc_test_gdp = {
+	gradient_water_borders_zoom = @sgpc_test_zoom
+
+	gradient_parameters = {
+		zoom_step = @sgpc_test_zoom
+
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.75
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.4
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}
+
+sgpc_test_mask = {
+	gradient_water_borders_zoom = @sgpc_test_zoom
+
+	gradient_parameters = {
+		zoom_step = @sgpc_test_zoom
+
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.85
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.48
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}
+
+sgpc_test_own = {
+	gradient_water_borders_zoom = @sgpc_test_zoom
+
+	gradient_parameters = {
+		zoom_step = @sgpc_test_zoom
+
+		gradient_alpha_inside = 	0.8
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.5
+		gradient_color_mult =		1.925
+		edge_width = 				0.03
+		edge_sharpness = 			0
+		edge_alpha = 				1
+		edge_color_mult = 			1.54
+		before_lighting_blend =		0
+		after_lighting_blend =		1
+	}
+}

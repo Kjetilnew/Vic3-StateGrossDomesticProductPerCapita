@@ -1,0 +1,5 @@
+﻿l_english:
+ mm_sgpc_test_population: "TEST 1: Small States, Population"
+ mm_sgpc_test_gdp: "TEST 2: Small States, GDP"
+ mm_sgpc_test_mask: "TEST 3: Which States Are Yours"
+ mm_sgpc_test_own: "TEST 4: National with Global Colours"

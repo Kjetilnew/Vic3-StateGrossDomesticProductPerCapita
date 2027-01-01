@@ -1,0 +1,61 @@
+﻿# TEST ONLY
+
+mm_sgpc_test_population = {
+	map_painting_mode = gdp_nationally
+	map_painting_mode_secondary = player_population
+	map_names = states
+	map_markers = { }
+	map_mode_lists = { budget buildings }
+	is_visible = yes
+
+	gradient_border_settings = sgpc_test_population
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/national_gdp.dds"
+}
+
+mm_sgpc_test_gdp = {
+	map_painting_mode = gdp_nationally
+	map_painting_mode_secondary = player_population
+	map_names = states
+	map_markers = { }
+	map_mode_lists = { budget buildings }
+	is_visible = yes
+
+	gradient_border_settings = sgpc_test_gdp
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/national_gdp.dds"
+}
+
+mm_sgpc_test_mask = {
+	map_painting_mode = gdp
+	map_painting_mode_secondary = population
+	map_painting_mode_alternate = country_relations
+	alternate_color_red = "this_is_you.dds"
+	map_names = states
+	map_markers = { }
+	map_mode_lists = { budget buildings }
+	is_visible = yes
+
+	gradient_border_settings = sgpc_test_mask
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/national_gdp.dds"
+}
+
+mm_sgpc_test_own = {
+	map_painting_mode = gdp
+	map_painting_mode_secondary = population
+	map_painting_mode_alternate = country_relations
+	alternate_color_red = "this_is_you.dds"
+	map_names = states
+	map_markers = { }
+	map_mode_lists = { budget buildings }
+	is_visible = yes
+
+	gradient_border_settings = sgpc_test_own
+	has_fog_of_war = no
+
+	icon = "gfx/interface/icons/map_mode_icons/national_gdp.dds"
+}

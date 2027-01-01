@@ -278,7 +278,18 @@ PixelShader = {
 			return saturate( dot( Heat.rgb - SgpcHeatFrom.rgb, Range ) / dot( Range, Range ) );
 		}
 
-		void SgpcApplyGdpPerCapita( float2 MapCoords, inout float4 PrimaryColor, inout float4 SecondaryColor )
+		// TEST ONLY - how finely are values near zero stored? Averages the three channels that change first and
+		// stretches the lowest 1.2% of the scale over the whole rainbow, white is above that
+		float4 SgpcTestStretch( float4 Heat )
+		{
+			float Value = ( Heat.a - SgpcHeatFrom.a ) / ( SgpcHeatTo.a - SgpcHeatFrom.a );
+			Value += ( Heat.r - SgpcHeatFrom.r ) / ( SgpcHeatTo.r - SgpcHeatFrom.r );
+			Value += ( Heat.g - SgpcHeatFrom.g ) / ( SgpcHeatTo.g - SgpcHeatFrom.g );
+			Value = Value / 3.0f / 0.0121f;
+			return Value > 1.0f ? vec4( 1.0f ) : float4( HSVtoRGB( float3( saturate( Value ) * 0.83f, 1.0f, 0.9f ) ), 1.0f );
+		}
+
+		void SgpcApplyGdpPerCapita( float2 MapCoords, inout float4 PrimaryColor, inout float4 SecondaryColor, inout float4 AlternateColor )
 		{
 			if ( GB_GradientColorMul < SGPC_MARKER_GLOBAL )
 			{
@@ -299,8 +310,36 @@ PixelShader = {
 				return;
 			}
 
-			bool National = GB_GradientColorMul > SGPC_MARKER_NATIONAL;
-			float Scale = max( 0.1f, ( GB_GradientColorMul - ( National ? SGPC_MARKER_NATIONAL : SGPC_MARKER_GLOBAL ) ) * SGPC_MARKER_TO_SCALE );
+			// TEST ONLY
+			bool OwnStates = false;
+			if ( GB_GradientColorMul > 1.6f )
+			{
+				float4 Marked = ColorSampleAtOffset( MapCoords, ProvinceColorIndirectionTexture, ProvinceColorTexture, AlternateProvinceColorsOffset );
+				AlternateColor.rg = vec2( 0.0f ); // Would otherwise be drawn as impassable or decentralized
+				if ( GB_GradientColorMul < 1.9f )
+				{
+					float4 Test = float4( Marked.rgb, 1.0f );
+					if ( GB_GradientColorMul < 1.7f )
+					{
+						Test = SgpcTestStretch( PopulationColor );
+					}
+					else if ( GB_GradientColorMul < 1.8f )
+					{
+						Test = SgpcTestStretch( GdpColor );
+					}
+					PrimaryColor = float4( Test.rgb / GB_GradientColorMul, 1.0f );
+					return;
+				}
+				if ( Marked.r < 0.5f )
+				{
+					PrimaryColor = vec4( 0.0f );
+					return;
+				}
+				OwnStates = true;
+			}
+
+			bool National = GB_GradientColorMul > SGPC_MARKER_NATIONAL && !OwnStates;
+			float Scale = max( 0.1f, ( GB_GradientColorMul - ( OwnStates ? 1.9f : ( National ? SGPC_MARKER_NATIONAL : SGPC_MARKER_GLOBAL ) ) ) * SGPC_MARKER_TO_SCALE );
 
 			float4 Result = float4( 0.6f, 0.6f, 0.6f, 0.6f ); // Grey, too few people to tell
 			float Population = SgpcHeatValue( PopulationColor );
@@ -343,7 +382,7 @@ PixelShader = {
 			float4 SecondaryColor = BilinearColorSampleAtOffset( ColorMapCoords, IndirectionMapSize, InvIndirectionMapSize, ProvinceColorIndirectionTexture, ProvinceColorTexture, SecondaryProvinceColorsOffset );
 			float4 AlternateColor = BilinearColorSampleAtOffset( ColorMapCoords, IndirectionMapSize, InvIndirectionMapSize, ProvinceColorIndirectionTexture, ProvinceColorTexture, AlternateProvinceColorsOffset );
 
-			SgpcApplyGdpPerCapita( ColorMapCoords, PrimaryColor, SecondaryColor ); // SGPC
+			SgpcApplyGdpPerCapita( ColorMapCoords, PrimaryColor, SecondaryColor, AlternateColor ); // SGPC
 
 			// Primary as color or texture
 			if ( !_UseMapmodeTextures )
