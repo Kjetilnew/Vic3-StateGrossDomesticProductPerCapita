@@ -1,0 +1,2 @@
+# Keep the line endings, so switching branches does not make the game recompile shaders
+*.fxh text eol=lf
